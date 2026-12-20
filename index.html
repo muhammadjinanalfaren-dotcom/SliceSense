@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare fractions, test your predictions with adjustable models and explain what changes.">
+  <title>SliceSense • Fraction Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap top">
+      <section class="progress">
+        <h2>My progress</h2>
+        <div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="count"><span id="count"></span><button data-view="notebook">View notes »</button></div>
+      </section>
+      <div class="banner" aria-hidden="true"></div>
+      <a class="logo" href="./" aria-label="SliceSense home">
+        <i class="mark" aria-hidden="true"><b></b></i>
+        <span><em>Slice</em>Sense<small>F R A C T I O N &nbsp; L A B</small></span>
+      </a>
+      <nav class="tabs" aria-label="Main">
+        <button data-view="lessons">Lessons</button>
+        <button data-view="lab">Slice Lab</button>
+        <button data-view="notebook">Notebook</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside>
+      <div class="friend" aria-hidden="true">
+        <div class="character">
+          <div class="face"><i></i><i></i><b></b></div>
+          <div class="wedge"></div>
+        </div>
+        <span class="paw"></span><span class="paw right"></span>
+        <span class="spark">✦</span><span class="spark second">✦</span>
+      </div>
+      <div class="paper">
+        <h2>Lesson list</h2>
+        <nav id="topics" aria-label="Lessons"></nav>
+      </div>
+    </aside>
+    <article>
+      <section id="lesson">
+        <header class="lesson-heading">
+          <div id="topic-title"></div>
+          <ol id="steps" aria-label="Lesson progress"></ol>
+        </header>
+        <div id="activity"></div>
+      </section>
+      <section id="lab" hidden>
+        <h1 tabindex="-1">Slice Lab</h1>
+        <p>Both ribbons start at 12 cm. Keep their fractions the same and change one length. Can you make the shaded parts match?</p>
+        <div id="ribbons"></div>
+        <div id="measure" aria-live="polite"></div>
+        <button class="secondary" id="reset">Reset ribbons</button>
+      </section>
+      <section id="notebook" hidden>
+        <h1 tabindex="-1">My notebook</h1>
+        <p>Your latest results on this device. Finish a lesson to record both answers and reasons.</p>
+        <div id="notes"></div>
+      </section>
+      <details>
+        <summary>How does this work?</summary>
+        <p>Choose an answer and a reason. Compare the shaded pieces, then use the same idea on a new problem. Your notebook shows how each part went. Open Slice Lab to build your own comparison.</p>
+      </details>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap">
+      <nav class="tabs" aria-label="Footer"></nav>
+      <div class="signature">SliceSense <span>•</span> Fraction Lab</div>
+    </div>
+  </footer>
+</body>
+</html>
