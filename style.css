@@ -9,7 +9,6 @@
   font-display: swap;
 }
 :root {
-  --collage: url(fruit.png);
   --pink: #da1254;
   --ink: #414348;
   --line: #dadbdd;
@@ -49,7 +48,8 @@ h2 { font: 24px/1.1 var(--heading); text-transform: uppercase; }
 .count { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
 .count button, .entry button { color: var(--pink); font-weight: bold; }
 .count button:hover, .entry button:hover { text-decoration: underline; }
-.banner { background: var(--collage) 48% 38% / cover; mask-image: linear-gradient(100deg,black 42%, transparent 96%); }
+.banner, .picture, .signature { background-image: url(fruit.png); }
+.banner { background-position: 48% 38%; background-size: cover; mask-image: linear-gradient(100deg,black 42%, transparent 96%); }
 .logo { display: flex; align-items: center; justify-content: center; text-decoration: none; font: 52px/.99 Quicksand, sans-serif; letter-spacing: -4px; color: #515155; }
 .logo em { font-style: normal; color: #ed155d; }
 .logo small { display: flex; gap: 10px; align-items: center; font: 11px Arial,sans-serif; letter-spacing: 1px; margin: 8px 0 0 5px; }
@@ -102,7 +102,7 @@ aside { position: relative; z-index: 1; margin-right: -12px; }
 .topic strong { display: block; font: 21px/1.12 var(--heading); text-transform: uppercase; }
 .topic small { display: block; margin: 5px 0; color: #606067; line-height: 1.35; }
 .topic em { display: block; color: var(--pink); text-align: right; font: bold 12px Arial; }
-.picture { display: block; aspect-ratio: 1; background: var(--collage) 86% 73% / 270%; border: 4px solid white; outline: 1px solid #ccc; box-shadow: 1px 2px 4px #0002; }
+.picture { display: block; aspect-ratio: 1; background-position: 86% 73%; background-size: 270%; border: 4px solid white; outline: 1px solid #ccc; box-shadow: 1px 2px 4px #0002; }
 .topic:nth-child(2) .picture { background-position: left bottom; background-size: 350%; }
 .topic:nth-child(3) .picture { background-position: 71% 33%; background-size: 300%; }
 .topic[aria-current] strong { color: var(--pink); }
@@ -198,7 +198,7 @@ details p { margin-bottom: 0; }
 footer { margin-top: 38px; box-shadow: 0 -3px 12px #0001; background: #f5f5f5; }
 footer .wrap { display: flex; }
 footer nav { flex: 1; min-height: 55px; }
-.signature { padding: 16px 10px 16px 130px; background: linear-gradient(90deg,transparent,#f5f5f5 115px),var(--collage) 0 68% / 250px; font-weight: bold; color: #555; }
+.signature { padding: 16px 10px 16px 130px; background-position: 0 68%; background-size: 250px; box-shadow: inset -220px 0 36px #f5f5f5; font-weight: bold; color: #555; }
 .signature span { color: var(--pink); }
 
 @media(max-width:980px) {
