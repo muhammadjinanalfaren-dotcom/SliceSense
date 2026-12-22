@@ -1,79 +1,271 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare fractions, test your predictions with adjustable models and explain what changes.">
-  <title>SliceSense • Fraction Lab</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+<meta charset="utf-8">
+<title>SliceSense Fraction Lab</title>
+<meta name="claude:search" content="SliceSense is a fraction learning lab with three lessons, a free Slice Lab and a notebook. Students predict, give a reason, then watch 3D rockets, chocolate bars, juice tanks or pizzas fill up, and try a new problem.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Quicksand:wght@500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ink:#f6f3ec;--mut:#a9b4d6;--pink:#ff6b9a;--teal:#38d6c9;--acc:#4de3ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Quicksand,sans-serif;background:radial-gradient(110% 70% at 85% -5%,#21409a 0,transparent 60%),linear-gradient(180deg,#0a1230,#0c1840 60%,#080f28)}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.4;z-index:-1;animation:drift 22s ease-in-out infinite alternate}
+.o1{width:300px;height:300px;background:var(--teal);left:-110px;bottom:8%}
+.o2{width:220px;height:220px;background:var(--pink);right:-60px;top:36%;animation-delay:-8s}
+@keyframes drift{to{transform:translate(40px,-60px) scale(1.15)}}
+.wrap{max-width:920px;margin:0 auto;padding:16px 16px 44px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.brand{font:600 26px "Barlow Condensed",sans-serif}.brand small{font:400 13px Quicksand;color:var(--mut);margin-left:8px}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.pill{flex:none;padding:7px 14px;border-radius:999px;font-size:14px;border:1px solid rgba(255,255,255,.18);color:var(--mut);background:rgba(255,255,255,.04)}
+.pill.on{background:var(--ink);color:#0a1230;border-color:var(--ink);font-weight:600}
+.g{background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 20px 50px rgba(0,0,10,.4),inset 0 1px 0 rgba(255,255,255,.22);border-radius:26px;padding:clamp(16px,3.5vw,26px)}
+.grid{display:grid;gap:16px;grid-template-areas:"hero" "lab" "ask"}
+@media(min-width:860px){.grid{grid-template-columns:1.5fr 1fr;grid-template-areas:"lab hero" "lab ask";align-items:start}}
+.hero{grid-area:hero;display:flex;align-items:flex-end;gap:6px;padding:0 4px}
+.lab{grid-area:lab}.ask{grid-area:ask}
+#mas{flex:none;overflow:visible;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+#mas.hop{animation:hop .55s ease-out}
+@keyframes hop{30%{transform:translateY(-18px) scale(1.05,.95)}60%{transform:translateY(0) scale(.96,1.04)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bub{position:relative;flex:1;margin-bottom:26px;padding:13px 16px;border-radius:20px;font-size:15px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.bub::before{content:"";position:absolute;left:-7px;bottom:20px;width:13px;height:13px;background:#1b2a5c;border-left:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);transform:rotate(45deg)}
+.crumb{margin:0;color:var(--mut);font-size:14px}.crumb b{color:var(--acc)}
+h1{margin:6px 0 4px;font:600 clamp(30px,6.5vw,42px)/1.05 "Barlow Condensed",sans-serif}
+.sub{margin:0;color:var(--mut)}
+.stage{position:relative;height:clamp(380px,70vw,460px);margin:6px -8px 4px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#models{margin-top:14px;display:grid;grid-template-columns:1fr 1fr}#models button{justify-content:center}.zoom{position:absolute;right:8px;bottom:4px;display:flex;gap:6px}.zoom button{min-width:40px;height:40px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(10,18,48,.6);color:var(--ink);font:700 18px Quicksand;cursor:pointer}
+#cv{display:block;width:100%;height:100%}
+.ctrl{display:grid;gap:14px 20px;margin:6px 0 14px}
+@media(min-width:560px){.ctrl{grid-template-columns:1fr 1fr}}
+.cg h3{margin:0 0 2px;font:700 16px Quicksand;display:flex;justify-content:space-between}
+.cg label{display:grid;grid-template-columns:1fr 30px;gap:0 8px;align-items:center;font-size:14px;color:var(--mut)}
+.cg label span{grid-column:1/-1}.cg output{text-align:right;color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--c)}
+.read{padding:12px;border-radius:16px;background:rgba(255,255,255,.07);text-align:center}
+.read strong{font:600 30px "Barlow Condensed",sans-serif}.read span{display:block;font-size:14px;color:var(--mut)}
+h2{margin:0 0 10px;font:700 17px Quicksand}h2+.chips{margin-bottom:18px}
+.chips,.opts{display:flex;gap:8px;flex-wrap:wrap}.opts{flex-direction:column}
+.chips button,.opt{font:500 15px Quicksand;color:var(--ink);padding:10px 14px;min-height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left}
+.chips button[aria-pressed=true],.opt:has(input:checked){border-color:var(--acc);background:rgba(77,227,255,.13)}
+.opt input{accent-color:var(--acc);width:18px;height:18px;margin:0}
+.go{margin-top:20px;font:700 17px Quicksand;padding:14px 24px;min-height:50px;border:0;border-radius:16px;background:var(--acc);color:#06122e;cursor:pointer;box-shadow:0 10px 28px rgba(77,227,255,.35);transition:transform .15s}
+.go:hover{transform:translateY(-2px)}.go:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body{background:#0b1436}.g{border-radius:14px;box-shadow:0 12px 30px rgba(0,0,10,.3),inset 0 1px 0 rgba(255,255,255,.14)}
+.go{box-shadow:none;border-radius:10px;width:100%}.chips button,.opt,.zoom button{border-radius:10px}
+nav,#lbar{display:flex;gap:6px;overflow-x:auto}#lbar{margin-bottom:8px}
+nav button,.pill{flex:none;font:700 14px Quicksand;padding:8px 12px;min-height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:none;color:var(--mut);cursor:pointer}
+nav [aria-pressed=true],.pill[aria-pressed=true]{background:var(--ink);color:#0a1230}
+h2{margin:14px 0 10px}h2:first-child{margin-top:0}.read strong{font-size:36px}[hidden]{display:none!important}
+.note{border-top:1px solid rgba(255,255,255,.14);padding:12px 0}summary{cursor:pointer;margin-top:18px;color:var(--mut)}#err{color:#ffb3c7;margin:8px 0 0}
+</style>
 </head>
 <body>
-  <header class="mast">
-    <div class="wrap top">
-      <section class="progress">
-        <h2>My progress</h2>
-        <div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="count"><span id="count"></span><button data-view="notebook">View notes »</button></div>
-      </section>
-      <div class="banner" aria-hidden="true"></div>
-      <a class="logo" href="./" aria-label="SliceSense home">
-        <i class="mark" aria-hidden="true"><b></b></i>
-        <span><em>Slice</em>Sense<small>F R A C T I O N &nbsp; L A B</small></span>
-      </a>
-      <nav class="tabs" aria-label="Main">
-        <button data-view="lessons">Lessons</button>
-        <button data-view="lab">Slice Lab</button>
-        <button data-view="notebook">Notebook</button>
-      </nav>
-    </div>
-  </header>
-  <main class="wrap">
-    <aside>
-      <div class="friend" aria-hidden="true">
-        <div class="character">
-          <div class="face"><i></i><i></i><b></b></div>
-          <div class="wedge"></div>
-        </div>
-        <span class="paw"></span><span class="paw right"></span>
-        <span class="spark">✦</span><span class="spark second">✦</span>
-      </div>
-      <div class="paper">
-        <h2>Lesson list</h2>
-        <nav id="topics" aria-label="Lessons"></nav>
-      </div>
-    </aside>
-    <article>
-      <section id="lesson">
-        <header class="lesson-heading">
-          <div id="topic-title"></div>
-          <ol id="steps" aria-label="Lesson progress"></ol>
-        </header>
-        <div id="activity"></div>
-      </section>
-      <section id="lab" hidden>
-        <h1 tabindex="-1">Slice Lab</h1>
-        <p>Both ribbons start at 12 cm. Keep their fractions the same and change one length. Can you make the shaded parts match?</p>
-        <div id="ribbons"></div>
-        <div id="measure" aria-live="polite"></div>
-        <button class="secondary" id="reset">Reset ribbons</button>
-      </section>
-      <section id="notebook" hidden>
-        <h1 tabindex="-1">My notebook</h1>
-        <p>Your latest results on this device. Finish a lesson to record both answers and reasons.</p>
-        <div id="notes"></div>
-      </section>
-      <details>
-        <summary>How does this work?</summary>
-        <p>Choose an answer and a reason. Compare the shaded pieces, then use the same idea on a new problem. Your notebook shows how each part went. Open Slice Lab to build your own comparison.</p>
-      </details>
-    </article>
-  </main>
-  <footer>
-    <div class="wrap">
-      <nav class="tabs" aria-label="Footer"></nav>
-      <div class="signature">SliceSense <span>•</span> Fraction Lab</div>
-    </div>
-  </footer>
+<div class="wrap">
+<header class="top"><div class="brand">SliceSense<small>Fraction Lab</small></div>
+<nav id="nav"><button data-v="lessons">Lessons</button><button data-v="lab">Slice Lab</button><button data-v="notes">Notebook</button></nav></header>
+<div id="lbar"></div><p class="crumb" id="prog"></p>
+<div class="grid" id="main">
+<div class="hero"><svg id="mas" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+        <ellipse cx="60" cy="113" rx="30" ry="5" fill="rgba(0,0,0,.35)"/>
+        <circle cx="60" cy="68" r="40" fill="#38d6c9"/>
+        <path d="M65 63 L65 22 A41 41 0 0 1 106 63 Z" fill="#ff6b9a"/>
+        <ellipse cx="36" cy="86" rx="6" ry="4" fill="#ff9fc0" opacity=".75"/><ellipse cx="82" cy="86" rx="6" ry="4" fill="#ff9fc0" opacity=".75"/>
+        <g class="eyes"><ellipse cx="46" cy="74" rx="7" ry="8.5" fill="#fff"/><ellipse cx="72" cy="74" rx="7" ry="8.5" fill="#fff"/>
+          <g id="pup" fill="#0a1230"><circle cx="46" cy="75" r="4.2"/><circle cx="72" cy="75" r="4.2"/></g></g>
+        <path d="M52 89 Q59 96 66 89" stroke="#0a1230" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg><div class="bub" id="bub" aria-live="polite"></div></div>
+<section class="g lab"><h1 id="h1"></h1><p class="sub" id="sub"></p>
+<div class="chips" id="models"><button data-m="rocket" aria-pressed="true">Rocket (best)</button><button data-m="choco" aria-pressed="false">Chocolate</button><button data-m="tank" aria-pressed="false">Juice tank</button><button data-m="pizza" aria-pressed="false">Pizza</button></div>
+<div class="stage" id="stage"><canvas id="cv"></canvas><div class="zoom"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="zr" aria-label="Reset view">⟲</button></div></div>
+<div class="read"><strong id="rd"></strong><span id="rt"></span></div></section>
+<section class="g ask" id="ask"></section></div>
+<section class="g" id="notes" hidden></section>
+<details><summary>How does this work?</summary><p>Choose an answer and a reason. Compare the shaded parts, then use the same idea on a new problem. Your notebook shows how each part went. Open Slice Lab to build your own comparison.</p></details>
+</div>
+<script>
+const $=id=>document.getElementById(id),all=q=>document.querySelectorAll(q),V=THREE.Vector3,TAU=Math.PI*2;
+const S={A:{n:4,k:3},B:{n:8,k:3}},calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const cv=$("cv"),st=$("stage"),W=6,TALL=4;
+const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,80),root=new THREE.Group();scene.add(root);
+scene.add(new THREE.AmbientLight(0xbfd0ff,.7));
+const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(3,6,5);scene.add(sun);
+const rim=new THREE.PointLight(0x4de3ff,.8,40);rim.position.set(-5,1,4);scene.add(rim);
+let mode="rocket",zm=1,dist=12,zc=12,tx=.1,ty=-.25;
+const BASE={choco:[.2,-.3,7.4,4],tank:[.25,-.35,7.4,4.6],pizza:[.85,0,7.2,4.6],rocket:[.1,-.25,5.8,8.2]};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),cz=z=>clamp(z,.6,2.6);
+function fit(){const w=st.clientWidth,h=st.clientHeight;if(!w)return;ren.setSize(w,h,false);cam.aspect=w/h;dist=Math.max(BASE[mode][2]/(.611*cam.aspect),BASE[mode][3]/.611);cam.updateProjectionMatrix()}
+new ResizeObserver(fit).observe(st);
+function rbox(w,h,d,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+  const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:3,curveSegments:6});g.translate(0,0,-d/2);return g}
+const std=o=>new THREE.MeshStandardMaterial(o);
+const emptyMat=std({color:0x55628f,roughness:.35,metalness:.5}),glass=std({color:0xbfe9ff,transparent:true,opacity:.2,roughness:.1,depthWrite:false}),
+  white=std({color:0xf1f3f8,roughness:.35,metalness:.15}),steel=std({color:0x9aa8c7,roughness:.35,metalness:.65,side:THREE.DoubleSide}),crust=std({color:0xd9893d,roughness:.8}),ceramic=std({color:0xe4e8f6,roughness:.25});
+const VS="varying vec3 vP,vN,vV;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=normalize(mat3(modelMatrix)*normal);vV=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}";
+const FS=`uniform vec3 a,b,e;uniform float t,p,s;varying vec3 vP,vN,vV;
+void main(){vec2 q=vP.xy*2.4+vP.z*1.7;
+for(int i=1;i<4;i++){float f=float(i);q+=vec2(sin(q.y*f+t*.7+s*f*2.),cos(q.x*f-t*.6-s*f*2.))*((.35+s*.6)/f);}
+float m=.5+.5*sin(q.x+q.y);
+vec3 col=mix(a,b,smoothstep(.45,.95,m)*(.5+s*.5));
+col=mix(e,col,smoothstep(-.1,.1,p*1.3-.15-m));
+vec3 n=normalize(vN),l=normalize(vec3(.4,.8,.6));
+float d=.62+.45*max(dot(n,l),0.),sp=pow(max(dot(n,normalize(l+normalize(vV))),0.),40.);
+gl_FragColor=vec4(col*d+sp*.35,1.);}`;
+const C=h=>({value:new THREE.Color(h)});
+const swirl=(a,b)=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{a:C(a),b:C(b),e:C(0x46527f),t:{value:0},p:{value:0},s:{value:0}}});
+const dot=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.4,"rgba(255,255,255,.6)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const rows={A:{col:0xff6b9a,lite:0xffd1a8},B:{col:0x38d6c9,lite:0x9dff8a}};
+for(const id in rows){const r=rows[id];r.g=new THREE.Group();r.m=[];r.junk=[];r.boost=0;r.mat=std({color:r.col,roughness:.3,side:THREE.DoubleSide});root.add(r.g)}
+function place(){for(const id in rows){const r=rows[id],a=id==="A";r.x=r.y=0;
+  if(mode==="pizza")r.x=a?-1.75:1.75;else if(mode==="rocket")r.x=a?-1.45:1.45;else r.y=a?.85:-.85;
+  r.g.position.set(r.x,r.y,0)}}
+function build(id,n){const r=rows[id],gw=W/n;r.g.children.slice().forEach(c=>r.g.remove(c));r.junk.forEach(o=>o.dispose());r.junk=[];r.m=[];r.fx=[];r.cores=[];
+  const keep=o=>(r.junk.push(o),o);
+  const mesh=(g,mat,p=r.g,x=0,y=0,z=0)=>{keep(g);const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);p.add(m);return m};
+  const cyl=(a,b,h,mat,p,x,y,z,seg=32)=>mesh(new THREE.CylinderGeometry(a,b,h,seg),mat,p,x,y,z);
+  const box=(w,h,d,mat,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),mat,r.g,x,y,z);
+  const sprite=(color,add,p=r.g)=>{const s=new THREE.Sprite(keep(new THREE.SpriteMaterial({map:dot,color,transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending})));p.add(s);return s};
+  for(let i=0;i<n;i++){const s=new THREE.Group(),u=s.userData={id,i,y:0,v:0,p:0,stir:0,up:null,at:0,base:new V(-W/2+gw*(i+.5),0,0),dir:new V()};
+    u.mat=keep(mode==="pizza"?swirl(0xffc857,r.col):swirl(r.col,r.lite));
+    if(mode==="choco"){u.dir.set(0,.28,.16);mesh(rbox(gw-.16,.66,.26,Math.min(.1,gw/4)),u.mat,s);const q=Math.max(.06,gw-.4);mesh(rbox(q,.4,.06,Math.min(.05,q/4)),u.mat,s,0,0,.2)}
+    else if(mode==="tank"){mesh(new THREE.BoxGeometry(gw-.05,1.1,.8),glass,s);const g=new THREE.BoxGeometry(gw-.13,1,.68);g.translate(0,.5,0);u.liq=mesh(g,u.mat,s,0,-.5,0);
+      u.pour=cyl(.045,.045,.8,u.mat,s,0,.75,0,10);u.bw=gw*.22;u.bub=[0,1,2].map(()=>{const b=sprite(0xffffff,false,s);b.scale.set(.09,.09,1);return b})}
+    else if(mode==="rocket"){const h=TALL/n;u.base.set(0,-1.7+h*(i+.5),0);cyl(.48,.48,h-.04,u.mat,s)}
+    else{const a=TAU/n,mid=a*(i+.5),c=Math.cos(mid),z=-Math.sin(mid),sh=new THREE.Shape();sh.moveTo(0,0);sh.absarc(0,0,1.36,a*i,a*(i+1),false);sh.lineTo(0,0);
+      const g=new THREE.ExtrudeGeometry(sh,{depth:.14,bevelEnabled:true,bevelThickness:.03,bevelSize:.015,bevelSegments:2,curveSegments:16});g.rotateX(-Math.PI/2);mesh(g,u.mat,s);
+      const cg=new THREE.TorusGeometry(1.38,.1,10,24,a*.96);cg.rotateZ(a*i+a*.02);cg.rotateX(-Math.PI/2);u.crust=mesh(cg,crust,s,0,.1,0);
+      u.tops=[[.62,0],[1.05,n<7?.22:0]].map(([d,o],j)=>{const m=mid+(j?o*a:0);return cyl(.11,.11,.06,r.mat,s,Math.cos(m)*d,.19,-Math.sin(m)*d,18)});
+      u.base.set(c*.025,0,z*.025);u.dir.set(c*.13,.18,z*.13)}
+    r.g.add(s);r.m.push(s)}
+  if(mode==="pizza"){cyl(1.72,1.62,.1,ceramic,r.g,0,-.12,0,64);mesh(new THREE.TorusGeometry(1.7,.045,8,80),r.mat,r.g,0,-.07,0).rotation.x=Math.PI/2}
+  if(mode==="rocket"){const lathe=(pts,mat,x,y)=>mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),32),mat,r.g,x,y,0);
+    for(let i=0;i<=n;i++)cyl(.495,.495,.035,white,r.g,0,-1.7+TALL*i/n,0);
+    cyl(.5,.5,.14,r.mat,r.g,0,2.39,0);lathe([[.5,0],[.48,.28],[.4,.58],[.27,.85],[.12,1.04],[0,1.1]],white,0,2.46);
+    cyl(.015,.015,.4,steel,r.g,0,3.72,0,8);cyl(.5,.6,.36,white,r.g,0,-1.9,0);lathe([[.11,0],[.15,-.12],[.28,-.36]],steel,0,-2.07);
+    [-.72,.72].forEach(x=>{cyl(.19,.19,2.4,white,r.g,x,-.8,0);cyl(0,.19,.5,r.mat,r.g,x,.65,0);cyl(.2,.2,.12,r.mat,r.g,x,-.1,0);lathe([[.08,0],[.11,-.1],[.19,-.26]],steel,x,-2);
+      box(.3,.07,.12,steel,x*.72,.1,0);box(.3,.07,.12,steel,x*.72,-1.5,0);
+      const f=new THREE.Shape(),d=Math.sign(x);f.moveTo(0,.75);f.lineTo(d*.34,-.1);f.lineTo(0,0);mesh(new THREE.ExtrudeGeometry(f,{depth:.05,bevelEnabled:false}),r.mat,r.g,x+d*.17,-1.9,-.025)});
+    [-1.12,-.66].forEach(x=>box(.07,5.2,.07,steel,x,-.1,-.95));
+    for(let y=-2.6;y<2.4;y+=.55){box(.5,.045,.05,steel,-.89,y,-.95);box(.035,.72,.035,steel,-.89,y+.275,-.95).rotation.z=.7}
+    [1.5,.2].forEach(y=>box(.09,.09,1.05,steel,-.36,y,-.55).rotation.y=.66);
+    mesh(new THREE.SphereGeometry(.09,12,12),new THREE.MeshBasicMaterial({color:0xff4d4d}),r.g,-.89,2.58,-.95);
+    mesh(new THREE.TorusGeometry(1.02,.09,10,48),steel,r.g,0,-2.62,0).rotation.x=Math.PI/2;
+    [[-.72,-.72],[.72,-.72],[-.72,.72],[.72,.72]].forEach(([x,z])=>box(.13,.5,.13,steel,x,-2.9,z));
+    [[0,-2.42,1],[-.72,-2.25,.65],[.72,-2.25,.65]].forEach(([x,y,k])=>{const c=new THREE.Group();c.position.set(x,y,0);
+      [[.25,1.3,0xff6a00],[.17,.95,0xffc23d],[.09,.55,0xffffff]].forEach(([rad,len,col])=>{const g=new THREE.CylinderGeometry(rad,0,len,20,1,true);g.translate(0,-len/2,0);mesh(g,keep(new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide})),c)});
+      r.g.add(c);r.cores.push([c,k])});
+    for(let i=0;i<80;i++){const smoke=i>=62;r.fx.push({s:sprite(smoke?0xc7cde0:0xffffff,!smoke),smoke,life:Math.random(),a:Math.random()*TAU,q:Math.random(),x:[0,0,-.72,.72][i%4]})}}}
+function fill(id){const r=rows[id],{n,k}=S[id],now=performance.now()/1000,key=mode+n;
+  if(r.key!==key){r.key=key;r.k=-1;build(id,n)}
+  const changed=r.k!==k;r.k=k;
+  r.m.forEach((s,i)=>{const u=s.userData,up=i<k;if(up!==u.up){u.at=now+i*.05;u.up=up;u.stir=up?1:.5}else if(changed&&up)u.stir=Math.max(u.stir,.8);
+    if(u.crust){u.crust.material=up?crust:emptyMat;u.tops.forEach(m=>m.visible=up)}})}
+const L=[
+{name:"Same numerator",tip:"Compare the size of equal pieces.",q:"Which fraction is larger?",sub:"Both describe the same-sized whole: 3/4 and 3/8.",a:[3,4,12],b:[3,8,12],ans:0,
+why:[["Cutting the same whole into fewer equal pieces gives larger pieces.",1,"Yes. Fourths of the same whole are bigger than eighths."],["The larger denominator makes the fraction larger.",0,"A larger denominator means more pieces, so each one is smaller. Look at the fill."],["Both fractions have the same numerator.",0,"The count matches, but that doesn’t say how big each piece is."]],
+ex:[[[3,4,12],[3,8,12]],[[2,3,12],[2,6,12]]],
+ap:{q:"Which is larger, 5/10 or 5/6?",a:[5,10,12],b:[5,6,12],ans:1,why:[["10 is bigger than 6, so 5/10 is bigger.",0],["Sixths are bigger than tenths, and there are five of each.",1],["Both have 5, so they are equal.",0]],done:"Sixths are bigger pieces than tenths, so five sixths is more."}},
+{name:"Equivalent fractions",tip:"See when two fractions name the same amount.",q:"Which fraction is larger?",sub:"Same-sized wholes: 1/2 and 3/6.",a:[1,2,12],b:[3,6,12],ans:2,
+why:[["3 and 6 are bigger numbers, so 3/6 is more.",0,"The numbers grew, but the pieces shrank."],["Each half can be cut into three sixths, so they cover the same amount.",1,"Yes. Cutting smaller pieces doesn’t change how much is shaded."],["Halves are bigger pieces, so 1/2 is more.",0,"Halves are bigger, but there are three sixths. Compare the total."]],
+ex:[[[1,2,12],[3,6,12]],[[2,3,12],[4,6,12]]],
+ap:{q:"Compare 3/4 and 6/8.",a:[3,4,12],b:[6,8,12],ans:2,why:[["6 is more than 3, so 6/8 is more.",0],["Fourths are bigger, so 3/4 is more.",0],["Each fourth splits into two eighths, so 3 fourths make 6 eighths.",1]],done:"3/4 and 6/8 fill exactly the same amount."}},
+{name:"Different wholes",tip:"Look at the whole before comparing amounts.",q:"Which has more?",sub:"Both are one half, but the wholes are 12 and 8 units.",a:[1,2,12],b:[1,2,8],ans:0,
+why:[["Both are one half, so the amounts are equal.",0,"A half is a share of its own whole. Check how big each whole is."],["The pink whole is bigger, so its half is bigger.",1,"Yes. The same fraction of a bigger whole is more."],["A half is always a big amount.",0,"Half of something small can still be very little."]],
+ex:[[[1,2,12],[1,2,8]],[[1,3,6],[1,3,12]]],
+ap:{q:"Both are one quarter full. Which holds more fuel?",a:[1,4,6],b:[1,4,12],ans:1,why:[["Same fraction, so the same fuel.",0],["A quarter of a bigger tank is more fuel.",1],["Quarters are small, so neither holds more.",0]],done:"One quarter of 12 is 3 units. One quarter of 6 is only 1.5."}}];
+let view="lessons",li=0,ph=0,ex=0,rec={},msg="",shown=true,cur,store={},timer;
+try{store=JSON.parse(localStorage.getItem("slicesense"))||{}}catch(e){}
+for(const id in S)S[id].len=12;
+const num=x=>+x.toFixed(2),amt=id=>S[id].k/S[id].n*S[id].len;
+function say(t){$("bub").textContent=t}
+function hop(){const m=$("mas");m.classList.remove("hop");void m.getBoundingClientRect();m.classList.add("hop")}
+function readout(){const a=amt("A"),b=amt("B");
+  $("rd").textContent=shown?num(a)+(Math.abs(a-b)<.01?" = ":a>b?" > ":" < ")+num(b):cur[0][0]+"/"+cur[0][1]+"  and  "+cur[1][0]+"/"+cur[1][1];
+  $("rt").textContent=shown?`Pink ${S.A.k}/${S.A.n} of ${S.A.len} units, blue ${S.B.k}/${S.B.n} of ${S.B.len} units`:"Pink first, blue second. The fill appears after you answer."}
+function sync(){fill("A");fill("B");readout()}
+function set(p,show){cur=p;shown=show;["A","B"].forEach((id,j)=>{const[k,n,len]=p[j];S[id]={k:show?k:0,n,len}});sync();clearTimeout(timer);
+  if(show)timer=setTimeout(()=>{const d=amt("A")-amt("B");(Math.abs(d)<.01?["A","B"]:[d>0?"A":"B"]).forEach(id=>rows[id].boost=1)},1300)}
+const quiz=(title,why,btn)=>`<h2>${title}</h2><div class="chips">${["Pink","Blue","They’re equal"].map((t,i)=>`<button data-a="${i}" aria-pressed="false">${t}</button>`).join("")}</div><h2>Why?</h2><div class="opts">${why.map((w,i)=>`<label class="opt"><input type="radio" name="why" value="${i}">${w[0]}</label>`).join("")}</div><button class="go" id="go">${btn}</button><p id="err" role="alert"></p>`;
+const yes=(v,a,b)=>v?a:b;
+const report=r=>`<p>First question: answer ${yes(r.pa,"correct","not yet")}, reasoning ${yes(r.pr,"sound","needs another look")}.<br>New problem: answer ${yes(r.aa,"correct","not yet")}, reasoning ${yes(r.ar,"sound","needs another look")}.</p>`;
+function labSync(){all("#ask input").forEach(el=>{const{r,k}=el.dataset;if(k==="k")el.max=S[r].n;el.value=S[r][k];el.nextElementSibling.textContent=S[r][k]});sync()}
+function render(){clearTimeout(timer);
+  all("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
+  $("lbar").innerHTML=L.map((l,i)=>`<button class="pill" data-l="${i}" aria-pressed="${i===li}">${l.name}${store[i]?" ✓":""}</button>`).join("");
+  $("lbar").hidden=view!=="lessons";$("prog").textContent=`${Object.keys(store).length} of 3 lessons complete`;
+  const notes=view==="notes";$("main").hidden=notes;$("notes").hidden=!notes;
+  if(notes){$("notes").innerHTML=`<h1>My notebook</h1><p class="sub">Your latest results on this device.</p>`+L.map((l,i)=>`<div class="note"><h2>${l.name}</h2>${store[i]?report(store[i]):"<p class=sub>No results yet.</p>"}<button class="pill" data-l="${i}">${store[i]?"Try again":"Start lesson"}</button></div>`).join("");return}
+  const P_=$("ask");
+  if(view==="lab"){$("h1").textContent="Slice Lab";$("sub").textContent="Keep the fractions the same and change one whole. Can you make the filled amounts match?";
+    shown=true;S.A={k:3,n:4,len:12};S.B={k:3,n:8,len:12};
+    P_.innerHTML=[["A","Pink","pink"],["B","Blue","teal"]].map(([r,name,c])=>`<div class="cg" style="--c:var(--${c})"><h2>${name}</h2>${[["len","Whole size",4,12],["n","Equal parts",2,12],["k","Shaded",0,12]].map(([k,t,a,b])=>`<label><span>${t}</span><input type="range" min="${a}" max="${b}" data-r="${r}" data-k="${k}"><output></output></label>`).join("")}</div>`).join("")+`<button class="go" id="reset">Reset</button>`;
+    labSync();say("Tap a piece or move a slider. Watch what changes.");return}
+  const l=L[li],p=ph<2?l:l.ap;$("h1").textContent=p.q;$("sub").textContent=ph<2?l.sub:"A new problem. Try it before seeing the explanation.";
+  if(ph===0){set([l.a,l.b],false);P_.innerHTML=quiz("Your prediction",l.why,"Fill and check");say(l.tip)}
+  else if(ph===1){set(l.ex[ex],true);P_.innerHTML=`<h2>${yes(rec.pa,"Your prediction was correct","Your prediction was not right yet")}</h2><p>${msg}</p><div class="chips">${[0,1].map(i=>`<button data-x="${i}" aria-pressed="${i===ex}">Example ${i+1}</button>`).join("")}</div><button class="go" id="next">Try a new problem</button>`;say(msg)}
+  else if(ph===2){set([p.a,p.b],false);P_.innerHTML=quiz("Your answer",p.why,"Check my answer");say("Use the same idea here.")}
+  else{set([p.a,p.b],true);P_.innerHTML=`<h2>How you did</h2>${report(rec)}<p>${p.done}</p><button class="go" id="more">${li<2?"Next lesson":"Open notebook"}</button><button class="pill" id="again" style="margin-top:10px">Try this lesson again</button>`;say(yes(rec.aa&&rec.ar,"Right answer and a sound reason.","Look at the fill, then compare it with your reason."))}
+  hop()}
+$("nav").onclick=e=>{const v=e.target.dataset.v;if(v){view=v;ph=0;render()}};
+$("lbar").onclick=$("notes").onclick=e=>{const b=e.target.closest("[data-l]");if(b){li=+b.dataset.l;ph=ex=0;view="lessons";render()}};
+$("ask").oninput=e=>{const{r,k}=e.target.dataset;if(!r)return;S[r][k]=+e.target.value;S[r].k=Math.min(S[r].k,S[r].n);labSync()};
+$("ask").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.a){all("#ask [data-a]").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
+  if(b.dataset.x){ex=+b.dataset.x;render();return}
+  if(b.id==="reset")render();
+  if(b.id==="next"){ph=2;render()}
+  if(b.id==="again"){ph=ex=0;render()}
+  if(b.id==="more"){if(li<2){li++;ph=ex=0}else view="notes";render();scrollTo(0,0)}
+  if(b.id==="go"){const a=document.querySelector('#ask [data-a][aria-pressed=true]'),w=document.querySelector("input[name=why]:checked");
+    if(!a||!w){$("err").textContent="Pick an answer and a reason first.";return}
+    const p=ph?L[li].ap:L[li],right=+a.dataset.a===p.ans,sound=!!p.why[w.value][1];
+    if(!ph){rec={pa:right,pr:sound};msg=p.why[w.value][2];ph=1;ex=0}
+    else{rec.aa=right;rec.ar=sound;ph=3;store[li]=rec;try{localStorage.setItem("slicesense",JSON.stringify(store))}catch(e){}}
+    render();$("stage").scrollIntoView({behavior:"smooth",block:"center"})}};
+const ray=new THREE.Raycaster(),pt=new THREE.Vector2();
+function pick(e){const b=cv.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(pt,cam);
+  const hit=ray.intersectObjects([...rows.A.m,...rows.B.m],true).find(h=>!h.object.isSprite);let o=hit&&hit.object;while(o&&!o.userData.id)o=o.parent;
+  if(o){const{id,i}=o.userData;if(view==="lab"){S[id].k=S[id].k===i+1?i:i+1;labSync()}else o.userData.stir=1}}
+const P=new Map();let start,moved=false,pd=0;
+const gap=()=>{const[a,b]=[...P.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+st.onpointerdown=e=>{if(e.target.closest(".zoom"))return;st.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1){start=[e.clientX,e.clientY];moved=false}else{moved=true;pd=gap()}};
+st.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(P.size>1){const d=gap();if(pd)zm=cz(zm*d/pd);pd=d;return}
+  if(Math.hypot(e.clientX-start[0],e.clientY-start[1])>10)moved=true;
+  if(moved){const pz=mode==="pizza";ty=clamp(ty+(e.clientX-o[0])*.01,-1.1,1.1);tx=clamp(tx+(e.clientY-o[1])*.008,pz?.5:-.1,pz?1.25:.75)}};
+st.onpointerup=st.onpointercancel=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);pd=0;if(!P.size&&!moved&&e.type==="pointerup")pick(e)};
+st.addEventListener("wheel",e=>{e.preventDefault();zm=cz(zm*Math.exp(-e.deltaY*.0015))},{passive:false});
+$("zi").onclick=()=>zm=cz(zm*1.25);$("zo").onclick=()=>zm=cz(zm/1.25);$("zr").onclick=()=>{zm=1;[tx,ty]=BASE[mode]};
+all("#models button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;all("#models button").forEach(x=>x.setAttribute("aria-pressed",x===b));zm=1;[tx,ty]=BASE[mode];root.rotation.set(tx,ty-.9,0);place();fit();sync(false);hop()});
+addEventListener("pointermove",e=>{const b=$("mas").getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2),m=Math.hypot(dx,dy)||1,k=Math.min(3,m/60);$("pup").style.transform=`translate(${dx/m*k}px,${dy/m*k}px)`});
+place();render();
+let last=performance.now();
+(function loop(now){const t=now/1000,dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+  root.rotation.x+=(tx-root.rotation.x)*.15;root.rotation.y+=(ty+(P.size||calm?0:Math.sin(t*.7)*.04)-root.rotation.y)*.15;
+  zc+=(dist/zm-zc)*.15;cam.position.set(0,zc*.18,zc);cam.lookAt(0,0,0);
+  for(const id in rows){const r=rows[id],power=S[id].k?.35+.65*S[id].k/S[id].n:0;r.boost*=.985;
+    r.m.forEach(s=>{const u=s.userData;if(t>=u.at){const g=u.up?1:0;u.v+=(g-u.y)*.2;u.v*=.74;u.y+=u.v;u.p+=(g-u.p)*.045}
+      u.stir*=.978;const q=u.mat.uniforms;q.t.value=calm?0:t;q.p.value=u.p;q.s.value=calm?0:u.stir;
+      s.position.copy(u.base).addScaledVector(u.dir,u.y);
+      if(u.liq){u.liq.visible=u.p>.01;u.liq.scale.y=Math.max(.001,u.p*(.93+(calm?0:Math.sin(t*(3+u.stir*7)+u.i)*(.015+u.stir*.05))));u.pour.visible=u.up&&u.stir>.3&&u.p<.97;
+        u.bub.forEach((b,j)=>{const f=(t*.5+j*.33+u.i*.13)%1;b.visible=u.p>.3;b.position.set(Math.sin(f*9+j*2)*u.bw,-.42+f*u.p*.8,.37)})}});
+    r.cores.forEach(([c,k])=>{const j=calm?1:.88+Math.random()*.24;c.visible=power>0;c.scale.set(k*(.95+j*.05),k*power*(1+r.boost*.9)*j,k)});
+    r.fx.forEach(f=>{f.life+=calm?0:dt*(f.smoke?.45:1.8);if(f.life>=1){f.life%=1;f.a=Math.random()*TAU;f.q=Math.random()}
+      const l=f.life,m=f.s.material;
+      if(f.smoke){const d=.25+l*1.1;f.s.position.set(Math.cos(f.a)*d,-3.05+l*.35+f.q*.2,Math.sin(f.a)*d);f.s.scale.set(.35+l*.8,.35+l*.8,1);m.opacity=(1-l)*.3*power}
+      else{const d=f.q*.22*l;f.s.position.set(f.x+Math.cos(f.a)*d,-2.4-l*(1+r.boost)*power*1.5,Math.sin(f.a)*d);const z=.18+l*.4;f.s.scale.set(z,z,1);m.color.setHSL(.14-l*.11,1,.82-l*.35);m.opacity=power?(1-l)*.8:0}});
+    const z=S[id].len/12,pz=mode==="pizza",rk=mode==="rocket",q=Math.sqrt(z);
+    r.g.scale.set(pz?q:rk?1:z,pz?q:rk?z:1,pz?q:1);r.g.position.x=r.x-(pz||rk?0:W/2*(1-z));
+    r.g.position.y=r.y+(rk?r.boost*.45-2.9*(1-z):calm?0:Math.sin(t*1.3+(id==="A"?0:2))*.04)}
+  ren.render(scene,cam);requestAnimationFrame(loop)})(performance.now());
+</script>
 </body>
 </html>
