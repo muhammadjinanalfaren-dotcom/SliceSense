@@ -1,46 +1,42 @@
 # SliceSense
 
-**An interactive 3D fraction learning lab.**
+**An interactive fraction lab for learning by predicting, exploring, and applying.**
 
-SliceSense helps learners build a stronger visual understanding of fractions by making a prediction, explaining the reasoning, and then comparing the result with an interactive model.
+SliceSense helps students understand fractions through visual comparisons and hands-on experiments. Instead of only choosing an answer, learners make a prediction, explain their reasoning, explore a visual model, and try a new problem.
 
-## Explore
+## What you can explore
 
-- **Three guided lessons:** compare fractions with the same numerator, identify equivalent fractions, and compare fractional amounts when the wholes are different sizes.
-- **Interactive 3D models:** explore the fraction models as a rocket, chocolate bar, juice tank, or pizza.
-- **Slice Lab:** adjust the whole size, number of equal parts, and shaded parts to experiment with your own comparisons.
-- **Notebook:** review the latest lesson results saved in the current browser.
+- **Guided lessons** covering fractions with the same numerator, equivalent fractions, and fractions of differently sized wholes.
+- **3D fraction models** that bring comparisons to life with familiar objects such as a rocket, chocolate bar, juice tank, and pizza.
+- **Slice Lab**, where learners can adjust the whole, the number of equal parts, and the shaded amount to test their own comparisons.
+- **Learning notebook** that keeps recent lesson results in the current browser.
 
-## Run locally
+## Getting started
 
-The project is a static web app. You do not need a build step.
+SliceSense is a static web app. No build tools or package installation are required.
 
-1. Clone this repository.
-2. Open a terminal in the project folder.
+1. Clone or download this repository.
+2. Open the project folder in a terminal.
 3. Start a local web server:
 
-```bash
-python3 -m http.server 3000
-```
+   ```bash
+   python3 -m http.server 3000
+   ```
 
-4. Visit [http://localhost:3000](http://localhost:3000).
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-The app loads **Three.js** and the **Quicksand** and **Barlow Condensed** fonts from public CDNs, so an internet connection is needed for those resources.
+The app loads Three.js and its web fonts from public CDNs, so an internet connection is required for those resources.
 
-## Deploy
-
-The repository can be deployed as a static site. For GitHub Pages, select the `main` branch and the repository root as the publishing source in the repository's Pages settings.
-
-## Privacy and storage
-
-Lesson results are stored in the browser's local storage on the device being used. There is no account system or server-side progress sync in this version.
-
-## Built with
+## Technology
 
 - HTML, CSS, and JavaScript
-- [Three.js](https://threejs.org/) for interactive 3D rendering
-- Google Fonts: Quicksand and Barlow Condensed
+- [Three.js](https://threejs.org/) for interactive 3D visuals
+- [Quicksand](https://fonts.google.com/specimen/Quicksand) and [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) typography
 
-## Project note
+## Data and privacy
 
-SliceSense is an educational project focused on making fraction concepts easier to explore through prediction, explanation, and visual experimentation.
+Lesson results are stored locally in the browser using localStorage. This version does not require an account and does not sync progress to a server.
+
+## Project focus
+
+SliceSense is an educational project built around a simple idea: understanding fractions is easier when learners can make a prediction, see the model, and test the concept themselves.
