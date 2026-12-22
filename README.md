@@ -1,42 +1,64 @@
 # SliceSense
 
-**An interactive fraction lab for learning by predicting, exploring, and applying.**
+**An interactive 3D fraction lab where learners predict, explain, explore, and apply.**
 
-SliceSense helps students understand fractions through visual comparisons and hands-on experiments. Instead of only choosing an answer, learners make a prediction, explain their reasoning, explore a visual model, and try a new problem.
+SliceSense turns fraction comparison into a hands-on learning experience. Learners make a prediction, choose the reasoning behind it, inspect an interactive 3D model, and apply the concept to a new problem.
 
-## What you can explore
+> **Project format:** static, single-page web app. No build step or package installation is required.
 
-- **Guided lessons** covering fractions with the same numerator, equivalent fractions, and fractions of differently sized wholes.
-- **3D fraction models** that bring comparisons to life with familiar objects such as a rocket, chocolate bar, juice tank, and pizza.
-- **Slice Lab**, where learners can adjust the whole, the number of equal parts, and the shaded amount to test their own comparisons.
-- **Learning notebook** that keeps recent lesson results in the current browser.
+## Explore the lab
 
-## Getting started
+| Area | What learners do |
+| --- | --- |
+| **Guided lessons** | Work through three concepts: same numerator, equivalent fractions, and different-sized wholes. |
+| **3D models** | Explore fraction amounts with a rocket, chocolate bar, juice tank, or pizza. |
+| **Slice Lab** | Change the whole size, equal parts, and shaded parts to experiment with comparisons. |
+| **Notebook** | Review the latest results for each lesson saved on the current device. |
 
-SliceSense is a static web app. No build tools or package installation are required.
+## The learning flow
 
-1. Clone or download this repository.
-2. Open the project folder in a terminal.
-3. Start a local web server:
+1. **Predict** which amount is larger, or decide whether they are equal.
+2. **Explain** the thinking by choosing a reason.
+3. **Explore** a visual example and see how the fractions compare.
+4. **Apply** the idea to a new question.
+5. **Reflect** on the result in the learning notebook.
 
-   ```bash
-   python3 -m http.server 3000
-   ```
+## Run locally
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+You only need Python 3 or another static web server.
 
-The app loads Three.js and its web fonts from public CDNs, so an internet connection is required for those resources.
+```bash
+git clone https://github.com/muhammadjinanalfaren-dotcom/SliceSense.git
+cd SliceSense
+python3 -m http.server 3000
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+Three.js and the app's fonts are loaded from public CDNs, so an internet connection is needed for those resources.
 
 ## Technology
 
-- HTML, CSS, and JavaScript
-- [Three.js](https://threejs.org/) for interactive 3D visuals
-- [Quicksand](https://fonts.google.com/specimen/Quicksand) and [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) typography
+- **HTML, CSS, and JavaScript** — application structure, styling, and interactions.
+- **Three.js r128** — interactive 3D scene and fraction models.
+- **Quicksand** and **Barlow Condensed** — interface typography.
+
+## Documentation
+
+- [Feature guide](docs/FEATURES.md) — lessons, models, Slice Lab, and notebook.
+- [Learning methodology](docs/METHODOLOGY.md) — concepts and learning sequence.
+- [Architecture](docs/ARCHITECTURE.md) — implementation and data flow.
+- [Contributing](CONTRIBUTING.md) — how to report issues and propose changes.
+- [Changelog](CHANGELOG.md) — notable repository updates.
 
 ## Data and privacy
 
-Lesson results are stored locally in the browser using localStorage. This version does not require an account and does not sync progress to a server.
+SliceSense does not require an account. The latest lesson results are stored in the browser's local storage on the current device. This version does not send learning progress to a server or sync it between devices.
 
-## Project focus
+## Current scope
 
-SliceSense is an educational project built around a simple idea: understanding fractions is easier when learners can make a prediction, see the model, and test the concept themselves.
+The current implementation is intentionally lightweight and contained in `index.html`. The lesson content, styling, 3D scene, and interaction logic are all part of that page. The documentation describes the behavior implemented in the current version.
+
+---
+
+Built as an interactive way to make fraction reasoning visible.
