@@ -2,6 +2,8 @@
 
 **An interactive 3D fraction lab where learners predict, explain, explore, and apply.**
 
+[**Open the live SliceSense lab →**](https://muhammadjinanalfaren-dotcom.github.io/SliceSense/)
+
 SliceSense turns fraction comparison into a hands-on learning experience. Learners make a prediction, choose the reasoning behind it, inspect an interactive 3D model, and apply the concept to a new problem.
 
 > **Project format:** static, single-page web app. No build step or package installation is required.
