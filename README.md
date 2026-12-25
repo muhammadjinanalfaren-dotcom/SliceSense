@@ -4,6 +4,9 @@
 
 [**Open the live SliceSense lab →**](https://muhammadjinanalfaren-dotcom.github.io/SliceSense/)
 
+[**Watch the 90-second demo →**](https://youtu.be/wDmTRp6Zv6w?si=ZwdoLxn1voUXTt5F)
+
+
 SliceSense turns fraction comparison into a hands-on learning experience. Learners make a prediction, choose the reasoning behind it, inspect an interactive 3D model, and apply the concept to a new problem.
 
 > **Project format:** static, single-page web app. No build step or package installation is required.
@@ -64,6 +67,3 @@ The current implementation is intentionally lightweight and contained in `index.
 ---
 
 Built as an interactive way to make fraction reasoning visible.
-
-
-[**Watch the 90-second demo →**](https://youtu.be/wDmTRp6Zv6w?si=ZwdoLxn1voUXTt5F)
