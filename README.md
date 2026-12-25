@@ -64,3 +64,6 @@ The current implementation is intentionally lightweight and contained in `index.
 ---
 
 Built as an interactive way to make fraction reasoning visible.
+
+
+[**Watch the 90-second demo →**](https://youtu.be/wDmTRp6Zv6w?si=ZwdoLxn1voUXTt5F)
